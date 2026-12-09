@@ -1,1 +1,9 @@
 # use here COPY 1_12 .
+FROM ubuntu:22.04
+RUN apt-get update && apt-get install -y curl && curl -sL https://deb.nodesource.com/setup_16.x | bash && apt install -y nodejs && npm install -g serve
+COPY 1_12 .
+RUN npm install
+ARG REACT_APP_BACKEND_URL=localhost:8080 
+RUN npm run build
+EXPOSE 5001
+ENTRYPOINT ["serve", "-s", "-l", "5001", "build"]

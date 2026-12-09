@@ -1,1 +1,9 @@
 # use here COPY 1_13 .
+FROM golang:1.16-alpine
+ENV PORT=8080
+EXPOSE $PORT
+WORKDIR /app
+COPY 1_13 .
+RUN go build
+ENV REQUEST_ORIGIN=http://localhost:5001
+ENTRYPOINT ["/app/server"]
